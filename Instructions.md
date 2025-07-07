@@ -15,7 +15,7 @@
 10. Next, on the main page click the [View/Cancel Job Runs] to view or cancel your current jobs in the "**[5] Viewing & Cancelling Running Jobs**" page. 
    1. Press [Show the running jobs] to show the jobs.
    2. Once the jobs are shown, to cancel a job copy and paste the "run_id" into the input box, i.e. the numerical value underneath "JOBID". Then hit enter, and you should get a message that says "Cancelled!"
-   3. _Tip_: To copy/paste anything within the CUI, hold shift and drag to select any text. Then press ctrl+c to copy, and ctrl+v to paste.
+   3. Tip: To copy/paste anything within the CUI, hold shift and drag to select any text. Then press ctrl+c to copy, and ctrl+v to paste.
 11. Finally, from the main menu page select the [View Error/Log Files] to go to the "**[6] Viewing Error & Output Logs**" page.
    1. On this page, you can first click the [Show the possible logs to view] button to show all the current possible logs to view.
    2. From there, copy the number after the .e or .o, for example "11960160" from ./scripts/logs/run_A.e11960160.
