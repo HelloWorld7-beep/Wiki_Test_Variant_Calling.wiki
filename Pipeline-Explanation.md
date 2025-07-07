@@ -70,4 +70,9 @@ Here I will explain the purpose, as well as the input/output of each script.
 │   └── HG00119_2.fastq.gz_trimming_report.txt
 ```
 
+# Resources
+Here I will explain the resources we used, i.e. files within the "resources" folder.
+
+## - hs37d5 -
+This was the 
 
