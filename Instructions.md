@@ -9,7 +9,7 @@
    2. If you want to choose a specific allocation ID instead, then input the ID into "my_ID".
    3. For the rest of the values on this page, configure them to your wishes. If you need help, then click the [Help] button to the right of each variable.
 7. Now, click the [Back] button at the bottom to return to the "**[2] Variable Configuration Menu**" page. Then select another script to modify, with the same steps as the "General" page. If you do not modify a value, then it will continue as the default, which you can check using the [Help] buttons.
-8. In order to check the values that were inputted, on the "**[1] Main Menu**" page you can select the [View Current Config Choices] buttons which will take you to a scrollable view of the config file, which holds all the variable values.
+8. In order to check the values that were inputted, on the "**[1] Main Menu**" page you can select the [View Current Config Choices] buttons which will take you to the "**[3] View All Configurations**" page, a scrollable view of the config file, which holds all the variable values.
 9. To run one of the batch script jobs, i.e. complete a step in the workflow, click the [Run Batch Jobs] button. Then on this "**[4] Run Batch Jobs**" page, select any part to run the corresponding script. If you need help on any part, then simply select the [Help] button on the right.
    1. After selecting a script, a message should pop up, something like "Running batch job for batch_run_smth"
 10. Next, on the main page click the [View/Cancel Job Runs] to view or cancel your current jobs in the "**[5] Viewing & Cancelling Running Jobs**" page. 
