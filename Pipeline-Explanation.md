@@ -1,5 +1,6 @@
 # Script Explanations
 Here I will explain the purpose, as well as the input/output of each script.
+***Note that {curr_ID} is used to denote whatever value the user has chosen for the "curr_ID" variable at present.
 
 ## - Part A -
 
@@ -15,7 +16,7 @@ Here I will explain the purpose, as well as the input/output of each script.
 * Raw WES data files (the files that should have been sftp'd into the `raw_data` folder), with the extension `.fastq.gz`. For example, "HG00119_1.fastq.gz" and "HG00119_2.fastq.gz".
 
 **Output:**
-* See the content within the `/1_qual_control/output/curr_ID/A_multiqc_fastqc/` folder below
+* See the content within the `/1_qual_control/output/{curr_ID}/A_multiqc_fastqc/` folder below
 ```
 .
 ├── HG00119_1_fastqc.html
@@ -56,7 +57,7 @@ Here I will explain the purpose, as well as the input/output of each script.
 * Raw WES data files (the files that should have been sftp'd into the `raw_data` folder), with the extension `.fastq.gz`. For example, "HG00119_1.fastq.gz" and "HG00119_2.fastq.gz".
 
 **Output:**
-* See the content within the `/1_qual_control/output/curr_ID/B_trimgalore_trim/` folder below
+* See the content within the `/1_qual_control/output/{curr_ID}/B_trimgalore_trim/` folder below
 ```
 .
 ├── HG00119
@@ -70,9 +71,51 @@ Here I will explain the purpose, as well as the input/output of each script.
 │   └── HG00119_2.fastq.gz_trimming_report.txt
 ```
 
+## - Part C -
+
+**Summary:**
+
+**_This is the script that ..._**
+
+**Scripts:**
+* C_bwa_samtools_index.sh
+* batch_run_C.sh
+
+**Input:**
+* Human genome reference (version hs37d5) .fa file. In the `./resources/hs37d5/hs37d5.fa` path.
+
+**Output:**
+* See the content within the `./resources/hs37d5/` folder below
+```
+.
+└── hs37d5.dict
+```
+
+## - Part D -
+
+**Summary:**
+
+**_This is the script that ..._**
+
+**Scripts:**
+* D_bwa_samtools_align.sh
+* batch_run_D.sh
+
+**Input:**
+* Raw WES data files (the files that should have been sftp'd into the `raw_data` folder), with the extension `.fastq.gz`. For example, "HG00119_1.fastq.gz" and "HG00119_2.fastq.gz".
+
+**Output:**
+* See the content within the `./1_qual_control/processed_data/{curr_ID}/bam` folder below
+```
+.
+└── HG00119.uns
+```
+
 # Resources
 Here I will explain the resources we used, i.e. files within the "resources" folder.
 
 ## - hs37d5 -
-This was the 
+This is the version of the human reference genome used.
+
+## - 
 
