@@ -1,0 +1,58 @@
+# Script Explanations
+Here I will explain the purpose, as well as the input/output of each script.
+
+## Part A:
+**Scripts:**
+* A_multiqc_fastqc.sh
+* batch_run_A.sh
+
+**Input:**
+* Raw WES data files (the files that should have been sftp'd into the `raw_data` folder), with the extension `.fastq.gz`. For example, "HG00119_1.fastq.gz" and "HG00119_2.fastq.gz".
+
+**Output:**
+* For each file:
+```
+.
+├── HG00119_1_fastqc.html
+├── HG00119_1_fastqc.zip
+├── HG00119_2_fastqc.html
+├── HG00119_2_fastqc.zip
+├── HG00133_1_fastqc.html
+├── HG00133_1_fastqc.zip
+├── HG00133_2_fastqc.html
+├── HG00133_2_fastqc.zip
+├── HG00145_1_fastqc.html
+├── HG00145_1_fastqc.zip
+├── HG00145_2_fastqc.html
+├── HG00145_2_fastqc.zip
+├── HG00239_1_fastqc.html
+├── HG00239_1_fastqc.zip
+├── HG00239_2_fastqc.html
+├── HG00239_2_fastqc.zip
+├── HG00258_1_fastqc.html
+├── HG00258_1_fastqc.zip
+├── HG00258_2_fastqc.html
+├── HG00258_2_fastqc.zip
+├── HG00265_1_fastqc.html
+├── HG00265_1_fastqc.zip
+├── HG00265_2_fastqc.html
+├── HG00265_2_fastqc.zip
+├── multiqc_data
+│   ├── fastqc_adapter_content_plot.txt
+│   ├── fastqc_overrepresented_sequences_plot.txt
+│   ├── fastqc_per_base_n_content_plot.txt
+│   ├── fastqc_per_base_sequence_quality_plot.txt
+│   ├── fastqc_per_sequence_gc_content_plot_Counts.txt
+│   ├── fastqc_per_sequence_gc_content_plot_Percentages.txt
+│   ├── fastqc_per_sequence_quality_scores_plot.txt
+│   ├── fastqc_sequence_counts_plot.txt
+│   ├── fastqc_sequence_duplication_levels_plot.txt
+│   ├── fastqc-status-check-heatmap.txt
+│   ├── fastqc_top_overrepresented_sequences_table.txt
+│   ├── multiqc_citations.txt
+│   ├── multiqc_data.json
+│   ├── multiqc_general_stats.txt
+│   ├── multiqc.log
+│   └── multiqc_sources.txt
+└── multiqc_report.html
+```
