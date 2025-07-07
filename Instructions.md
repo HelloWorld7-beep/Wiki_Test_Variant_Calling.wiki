@@ -2,6 +2,8 @@
 
 Follow the steps below to set up and operate the workflow efficiently:
 
+## Setup
+
 **1. Clone the Repository**
 - Use `git clone` to download this repository to your local machine.
 
@@ -17,6 +19,8 @@ Follow the steps below to set up and operate the workflow efficiently:
   python CUI.py
   ```
 - The "**[1] Main Menu**" page will then appear.
+
+## Running Jobs
 
 **5. Configure Script Variables**
 - Click on the **[Modify Script Variables]** button, which will take you to the "**[2] Variable Configuration Menu**" page. 
@@ -39,6 +43,8 @@ Follow the steps below to set up and operate the workflow efficiently:
 - From there select any task to execute the corresponding script.
   - For help with any task, click the **[Help]** button next to it.
   - After starting a script, a message (e.g., "Running batch job for batch_run_smth") will confirm the action.
+
+## Other Functionality
 
 **9. View or Cancel Running Jobs**
 - From the main menu, select **[View/Cancel Job Runs]**. This will take you to the "**[5] Viewing & Cancelling Running Jobs**" page. From there:
