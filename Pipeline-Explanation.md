@@ -2,6 +2,11 @@
 Here I will explain the purpose, as well as the input/output of each script.
 
 ## Part A:
+
+**Summary:**
+
+**_This is the script that ..._**
+
 **Scripts:**
 * A_multiqc_fastqc.sh
 * batch_run_A.sh
@@ -10,33 +15,13 @@ Here I will explain the purpose, as well as the input/output of each script.
 * Raw WES data files (the files that should have been sftp'd into the `raw_data` folder), with the extension `.fastq.gz`. For example, "HG00119_1.fastq.gz" and "HG00119_2.fastq.gz".
 
 **Output:**
-* For each file:
+* See the content within the `/1_qual_control/output/curr_ID/A_multiqc_fastqc/` folder below
 ```
 .
 ├── HG00119_1_fastqc.html
 ├── HG00119_1_fastqc.zip
 ├── HG00119_2_fastqc.html
 ├── HG00119_2_fastqc.zip
-├── HG00133_1_fastqc.html
-├── HG00133_1_fastqc.zip
-├── HG00133_2_fastqc.html
-├── HG00133_2_fastqc.zip
-├── HG00145_1_fastqc.html
-├── HG00145_1_fastqc.zip
-├── HG00145_2_fastqc.html
-├── HG00145_2_fastqc.zip
-├── HG00239_1_fastqc.html
-├── HG00239_1_fastqc.zip
-├── HG00239_2_fastqc.html
-├── HG00239_2_fastqc.zip
-├── HG00258_1_fastqc.html
-├── HG00258_1_fastqc.zip
-├── HG00258_2_fastqc.html
-├── HG00258_2_fastqc.zip
-├── HG00265_1_fastqc.html
-├── HG00265_1_fastqc.zip
-├── HG00265_2_fastqc.html
-├── HG00265_2_fastqc.zip
 ├── multiqc_data
 │   ├── fastqc_adapter_content_plot.txt
 │   ├── fastqc_overrepresented_sequences_plot.txt
@@ -56,3 +41,33 @@ Here I will explain the purpose, as well as the input/output of each script.
 │   └── multiqc_sources.txt
 └── multiqc_report.html
 ```
+
+## Part B:
+
+**Summary:**
+
+**_This is the script that ..._**
+
+**Scripts:**
+* B_trimgalore_trim.sh
+* batch_run_B.sh
+
+**Input:**
+* Raw WES data files (the files that should have been sftp'd into the `raw_data` folder), with the extension `.fastq.gz`. For example, "HG00119_1.fastq.gz" and "HG00119_2.fastq.gz".
+
+**Output:**
+* See the content within the `/1_qual_control/output/curr_ID/B_trimgalore_trim/` folder below
+```
+.
+├── HG00119
+│   ├── HG00119_1_fastqc.html
+│   ├── HG00119_1_fastqc.zip
+│   ├── HG00119_1.fastq.gz
+│   ├── HG00119_1.fastq.gz_trimming_report.txt
+│   ├── HG00119_2_fastqc.html
+│   ├── HG00119_2_fastqc.zip
+│   ├── HG00119_2.fastq.gz
+│   └── HG00119_2.fastq.gz_trimming_report.txt
+```
+
+
