@@ -1,23 +1,56 @@
-# How To Use This Workflow?
-1. To begin, first git clone this repository.
-2. Then go to the main repository, i.e. the "HPC-Variant-Calling" folder using cd.
-3. Next, type `python CUI.py`
-4. Now, a "**[1] Main Menu**" page should have popped up.
-5. Click the [Modify Script Variables] button. 
-6. Then on the "**[2] Variable Configuration Menu**" page hit the [General] button.
-   1. For the "anvil_username" value, type in the username you used to ssh into Anvil, for instance x-someusername. Then hit enter, and you should get completion message. This will automatically fill in your Anvil allocation ID.
-   2. If you want to choose a specific allocation ID instead, then input the ID into "my_ID".
-   3. For the rest of the values on this page, configure them to your wishes. If you need help, then click the [Help] button to the right of each variable.
-7. Now, click the [Back] button at the bottom to return to the "**[2] Variable Configuration Menu**" page. Then select another script to modify, with the same steps as the "General" page. If you do not modify a value, then it will continue as the default, which you can check using the [Help] buttons.
-8. In order to check the values that were inputted, on the "**[1] Main Menu**" page you can select the [View Current Config Choices] buttons which will take you to the "**[3] View All Configurations**" page, a scrollable view of the config file, which holds all the variable values.
-9. To run one of the batch script jobs, i.e. complete a step in the workflow, click the [Run Batch Jobs] button. Then on this "**[4] Run Batch Jobs**" page, select any part to run the corresponding script. If you need help on any part, then simply select the [Help] button on the right.
-   1. After selecting a script, a message should pop up, something like "Running batch job for batch_run_smth"
-10. Next, on the main page click the [View/Cancel Job Runs] to view or cancel your current jobs in the "**[5] Viewing & Cancelling Running Jobs**" page. 
-   1. Press [Show the running jobs] to show the jobs.
-   2. Once the jobs are shown, to cancel a job copy and paste the "run_id" into the input box, i.e. the numerical value underneath "JOBID". Then hit enter, and you should get a message that says "Cancelled!"
-   3. Tip: To copy/paste anything within the CUI, hold shift and drag to select any text. Then press ctrl+c to copy, and ctrl+v to paste.
-11. Finally, from the main menu page select the [View Error/Log Files] to go to the "**[6] Viewing Error & Output Logs**" page.
-   1. On this page, you can first click the [Show the possible logs to view] button to show all the current possible logs to view.
-   2. From there, copy the number after the .e or .o, for example "11960160" from ./scripts/logs/run_A.e11960160.
-   3. Input this number into the "run_ID" input box and hit enter.
-   4. The click either [Show the error log] to view the error log for that job, or [Show the output log] to view the output log for that run.
+# How To Use This Workflow
+
+Follow the steps below to set up and operate the workflow efficiently:
+
+## 1. Clone the Repository
+- Use `git clone` to download this repository to your local machine.
+
+## 2. Navigate to the Repository Folder
+- Change directories into the main repository folder:
+  ```bash
+  cd HPC-Variant-Calling
+  ```
+
+## 3. Start the Program
+- Run the following command to start the interface:
+  ```bash
+  python CUI.py
+  ```
+- The "**[1] Main Menu**" page will then appear.
+
+## 5. Configure Script Variables
+- Click on the **[Modify Script Variables]** button, which will take you to the "**[2] Variable Configuration Menu**" page. 
+- On that page, first click the **[General]** button. Then modify the below values:
+  - **anvil_username**: Enter the username you use for SSH access to Anvil (e.g., `x-someusername`). Press Enter to receive a completion message. This will automatically fill in your Anvil allocation ID.
+  - **my_ID**: If you want to specify a different allocation ID, enter it here.
+   - **Other Variables**: Adjust the additional mandatory values on this page. For help, click the **[Help]** button next to each variable.
+
+## 6. Modify Other Script Variables (Optional)
+- Click the **[Back]** button at the bottom to return to the "**[2] Variable Configuration Menu**".
+- Select another script to modify, following the same steps as above.
+- If you do not change a value, the default will be used. You can view defaults via the **[Help]** buttons.
+
+## 7. Review Your Configuration
+- On the "**[1] Main Menu**" page, click **[View Current Config Choices]**.
+- This opens the "**[3] View All Configurations**" page, where you can scroll through all the updated variable values from the config file.
+
+## 8. Run Batch Script Jobs
+- From the main menu, click **[Run Batch Jobs]**, which opens the "**[4] Run Batch Jobs**" page. 
+- From there select any task to execute the corresponding script.
+  - For help with any task, click the **[Help]** button next to it.
+  - After starting a script, a message (e.g., "Running batch job for batch_run_smth") will confirm the action.
+
+## 9. View or Cancel Running Jobs
+- From the main menu, select **[View/Cancel Job Runs]**. This will take you to the "**[5] Viewing & Cancelling Running Jobs**" page. From there:
+  - Click **[Show the running jobs]** to display them.
+  - To cancel a job, copy the `run_id` (the number under "JOBID"), paste it into the input box, and press Enter. You should see a "Cancelled!" message.
+  - **Tip:** To copy/paste text in the CUI, hold Shift and drag to select, then use `Ctrl+C` to copy and `Ctrl+V` to paste.
+
+## 10. View Error and Log Files
+- From the main menu, select **[View Error/Log Files]** to open the "**[6] Viewing Error & Output Logs**" page.
+  - Click **[Show the possible logs to view]** to list all available logs.
+  - Copy the number after `.e` or `.o` (e.g., `11960160` from `./scripts/logs/run_A.e11960160`).
+  - Enter this number in the `run_ID` input box and press Enter.
+  - Click **[Show the error log]** or **[Show the output log]** to view the corresponding log for that run.
+
+---
