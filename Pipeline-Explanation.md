@@ -1,7 +1,7 @@
 # Script Explanations
 Here I will explain the purpose, as well as the input/output of each script.
 
-## Part A:
+## - Part A -
 
 **Summary:**
 
@@ -42,7 +42,7 @@ Here I will explain the purpose, as well as the input/output of each script.
 └── multiqc_report.html
 ```
 
-## Part B:
+## - Part B -
 
 **Summary:**
 
