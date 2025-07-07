@@ -13,9 +13,9 @@
 9. To run one of the batch script jobs, i.e. complete a step in the workflow, click the [Run Batch Jobs] button. Then on this "**[4] Run Batch Jobs**" page, select any part to run the corresponding script. If you need help on any part, then simply select the [Help] button on the right.
    1. After selecting a script, a message should pop up, something like "Running batch job for batch_run_smth"
 10. Next, on the main page click the [View/Cancel Job Runs] to view or cancel your current jobs in the "**[5] Viewing & Cancelling Running Jobs**" page. 
-   1. Press [Show the running jobs] to show the jobs.
-   1. Once the jobs are shown, to cancel a job copy and paste the "run_id" into the input box, i.e. the numerical value underneath "JOBID". Then hit enter, and you should get a message that says "Cancelled!"
-   1. Tip: To copy/paste anything within the CUI, hold shift and drag to select any text. Then press ctrl+c to copy, and ctrl+v to paste.
+   i. Press [Show the running jobs] to show the jobs.
+   ii. Once the jobs are shown, to cancel a job copy and paste the "run_id" into the input box, i.e. the numerical value underneath "JOBID". Then hit enter, and you should get a message that says "Cancelled!"
+   iii. Tip: To copy/paste anything within the CUI, hold shift and drag to select any text. Then press ctrl+c to copy, and ctrl+v to paste.
 11. Finally, from the main menu page select the [View Error/Log Files] to go to the "**[6] Viewing Error & Output Logs**" page.
    1. On this page, you can first click the [Show the possible logs to view] button to show all the current possible logs to view.
    2. From there, copy the number after the .e or .o, for example "11960160" from ./scripts/logs/run_A.e11960160.
