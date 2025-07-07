@@ -2,51 +2,51 @@
 
 Follow the steps below to set up and operate the workflow efficiently:
 
-## 1. Clone the Repository
+**1. Clone the Repository**
 - Use `git clone` to download this repository to your local machine.
 
-## 2. Navigate to the Repository Folder
+**2. Navigate to the Repository Folder**
 - Change directories into the main repository folder:
   ```bash
   cd HPC-Variant-Calling
   ```
 
-## 3. Start the Program
+**3. Start the Program**
 - Run the following command to start the interface:
   ```bash
   python CUI.py
   ```
 - The "**[1] Main Menu**" page will then appear.
 
-## 5. Configure Script Variables
+**5. Configure Script Variables**
 - Click on the **[Modify Script Variables]** button, which will take you to the "**[2] Variable Configuration Menu**" page. 
 - On that page, first click the **[General]** button. Then modify the below values:
   - **anvil_username**: Enter the username you use for SSH access to Anvil (e.g., `x-someusername`). Press Enter to receive a completion message. This will automatically fill in your Anvil allocation ID.
   - **my_ID**: If you want to specify a different allocation ID, enter it here.
    - **Other Variables**: Adjust the additional mandatory values on this page. For help, click the **[Help]** button next to each variable.
 
-## 6. Modify Other Script Variables (Optional)
+**6. Modify Other Script Variables (Optional)**
 - Click the **[Back]** button at the bottom to return to the "**[2] Variable Configuration Menu**".
 - Select another script to modify, following the same steps as above.
 - If you do not change a value, the default will be used. You can view defaults via the **[Help]** buttons.
 
-## 7. Review Your Configuration
+**7. Review Your Configuration**
 - On the "**[1] Main Menu**" page, click **[View Current Config Choices]**.
 - This opens the "**[3] View All Configurations**" page, where you can scroll through all the updated variable values from the config file.
 
-## 8. Run Batch Script Jobs
+**8. Run Batch Script Jobs**
 - From the main menu, click **[Run Batch Jobs]**, which opens the "**[4] Run Batch Jobs**" page. 
 - From there select any task to execute the corresponding script.
   - For help with any task, click the **[Help]** button next to it.
   - After starting a script, a message (e.g., "Running batch job for batch_run_smth") will confirm the action.
 
-## 9. View or Cancel Running Jobs
+**9. View or Cancel Running Jobs**
 - From the main menu, select **[View/Cancel Job Runs]**. This will take you to the "**[5] Viewing & Cancelling Running Jobs**" page. From there:
   - Click **[Show the running jobs]** to display them.
   - To cancel a job, copy the `run_id` (the number under "JOBID"), paste it into the input box, and press Enter. You should see a "Cancelled!" message.
   - **Tip:** To copy/paste text in the CUI, hold Shift and drag to select, then use `Ctrl+C` to copy and `Ctrl+V` to paste.
 
-## 10. View Error and Log Files
+**10. View Error and Log Files**
 - From the main menu, select **[View Error/Log Files]** to open the "**[6] Viewing Error & Output Logs**" page.
   - Click **[Show the possible logs to view]** to list all available logs.
   - Copy the number after `.e` or `.o` (e.g., `11960160` from `./scripts/logs/run_A.e11960160`).
