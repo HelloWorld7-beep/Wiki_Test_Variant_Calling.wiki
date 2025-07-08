@@ -6,7 +6,7 @@ Here I will explain the purpose, as well as the input/output of each script.
 
 **Summary:**
 
-**_This is the script that ..._**
+This is the script that performs a quality control (QC) check on the raw WES data files using **FastQC** and compiles the results with **MultiQC**.
 
 **Scripts:**
 * A_multiqc_fastqc.sh
@@ -47,7 +47,7 @@ Here I will explain the purpose, as well as the input/output of each script.
 
 **Summary:**
 
-**_This is the script that ..._**
+This is the script that trims adapters and low-quality bases from the raw `.fastq.gz` files using **TrimGalore**, and performs post-trimming quality checks.
 
 **Scripts:**
 * B_trimgalore_trim.sh
