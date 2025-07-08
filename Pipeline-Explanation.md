@@ -75,7 +75,7 @@ This is the script that trims adapters and low-quality bases from the raw `.fast
 
 **Summary:**
 
-**_This is the script that ..._**
+This is the script that creates a `.dict` sequence dictionary from the human reference genome (`.fa`), required for downstream GATK tools.
 
 **Scripts:**
 * C_bwa_samtools_index.sh
@@ -95,7 +95,7 @@ This is the script that trims adapters and low-quality bases from the raw `.fast
 
 **Summary:**
 
-**_This is the script that ..._**
+This script aligns the trimmed reads to the reference genome using **BWA**, sorts them using **samtools**, and outputs unsorted BAM files.
 
 **Scripts:**
 * D_bwa_samtools_align.sh
