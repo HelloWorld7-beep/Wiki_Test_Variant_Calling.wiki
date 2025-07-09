@@ -39,7 +39,7 @@ Follow the steps below to set up and operate the workflow efficiently:
 **6. Add Data**
 - Open another tab of the command line (that you haven't ssh'd into yet).
 - Use `sftp` to transfer your data into the `1_qual_control/raw_data/curr_ID` folder (replace `curr_ID` with the value you chose).  
-  *If you need help with SFTP, refer to this guide: ADD LINK!!!!!!!!!!!!!!!!!!!!*
+  If you need help with SFTP, refer to this page: [SFTP guide](https://github.com/HelloWorld7-beep/Wiki_Test_Variant_Calling/wiki/Miscellaneous#how-to-use-sftp)
 
 **7. Modify Other Script Variables (Optional)**
 - Click the **[Back]** button at the bottom to return to the "**[2] Variable Configuration Menu**".
