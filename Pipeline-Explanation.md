@@ -111,6 +111,27 @@ This script aligns the trimmed reads to the reference genome using **BWA**, sort
 └── HG00119.uns
 ```
 
+## - Part E -
+
+**Summary:**
+
+This script...
+
+**Scripts:**
+* E_samtools_name_sort.sh
+* batch_run_E.sh
+
+**Input:**
+* `./1_qual_control/processed_data/{curr_ID}/bam/*.uns` files from Part D. 
+
+**Output:**
+* See the content within the `./1_qual_control/processed_data/{curr_ID}/bam` folder below
+```
+.
+├── HG00119.uns
+└── HG00119_fixmate.bam
+```
+
 # Resources
 Here I will explain the resources we used, i.e. files within the "resources" folder.
 
