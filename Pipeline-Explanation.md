@@ -1,6 +1,7 @@
 # Script Explanations
 Here I will explain the purpose, as well as the input/output of each script.
 ***Note that {curr_ID} is used to denote whatever value the user has chosen for the "curr_ID" variable at present.
+In the example input/output files, I am using the HG00119 file to run through the workflow.
 
 ## - Part A -
 
