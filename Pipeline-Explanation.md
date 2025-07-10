@@ -122,7 +122,7 @@ This script...
 * batch_run_E.sh
 
 **Input:**
-* `./1_qual_control/processed_data/{curr_ID}/bam/*.uns` files from Part D. 
+* `./1_qual_control/processed_data/{curr_ID}/bam/*.uns` files from Part D. I.e. all the files with the extension smth.uns.
 
 **Output:**
 * See the content within the `./1_qual_control/processed_data/{curr_ID}/bam` folder below
@@ -131,6 +131,46 @@ This script...
 ├── HG00119.uns
 └── HG00119_fixmate.bam
 ```
+
+## - Part F -
+
+**Summary:**
+
+This script...
+
+**Scripts:**
+* F_samtools_bam_coord_sort.sh
+* batch_run_F.sh
+
+**Input:**
+* `./1_qual_control/processed_data/{curr_ID}/bam/*_fixmate.bam` files from Part E. I.e. all the files with the extension smth_fixmate.bam.
+
+**Output:**
+* See the content within the `./1_qual_control/processed_data/{curr_ID}/bam` folder below
+```
+.
+├── HG00119.uns
+├── HG00119.bam
+└── HG00119_fixmate.bam
+```
+## - Part G -
+
+**Summary:**
+
+This script...
+
+**Scripts:**
+* G_collect_align_stats.sh
+* batch_run_G.sh
+
+**Input:**
+
+**Output:**
+
+```
+
+```
+
 
 # Resources
 Here I will explain the resources we used, i.e. files within the "resources" folder.
