@@ -299,24 +299,47 @@ This script performs **variant calling using GATK HaplotypeCaller** and applies 
   ```
 
 **Output:**
-* Raw gVCFs per interval per sample:
-  ```
-  ./1_qual_control/processed_data/{curr_ID}/bam/{sample}/gvcf_parts/*.g.vcf
-  ```
-* Merged and sorted gVCFs per sample:
-  ```
-  ./1_qual_control/processed_data/{curr_ID}/bam/{sample}.g.vcf.gz
-  ```
-* Population-level VCFs:
-  ```
-  ./2_var_call/output/{curr_ID}/vcf/haplotypecaller_full.g.vcf.gz
-  ./2_var_call/output/{curr_ID}/vcf/haplotypecaller_full.vcf.gz
-  ```
+* Raw gVCFs per interval per sample and merged and sorted gVCFs per sample:
+```
+./1_qual_control/processed_data/{curr_ID}/bam/{sample}/gvcf_parts/*.g.vcf
+./1_qual_control/processed_data/{curr_ID}/bam/{sample}.g.vcf.gz
 
-* Filtered and normalized final output:
-  ```
-  ./2_var_call/output/{curr_ID}/vcf/haplotypecaller_filtered_norm.vcf.gz
-  ```
+.
+├── gvcf_parts
+│   ├── 0000.g.vcf.gz
+│   ├── 0001.g.vcf.gz
+│   ├── 0002.g.vcf.gz
+│   ├── 0003.g.vcf.gz
+│   ├── 0004.g.vcf.gz
+│   ├── 0005.g.vcf.gz
+│   ├── 0006.g.vcf.gz
+│   ├── 0007.g.vcf.gz
+│   ├── 0008.g.vcf.gz
+│   ├── 0009.g.vcf.gz
+│   ├── 0010.g.vcf.gz
+│   ├── 0011.g.vcf.gz
+│   ├── 0012.g.vcf.gz
+│   ├── 0013.g.vcf.gz
+│   ├── 0014.g.vcf.gz
+│   └── 0015.g.vcf.gz
+└── HG00119.g.vcf.gz
+```
+
+* Population-level VCFs and Filtered and normalized final output:
+```
+./2_var_call/output/{curr_ID}/vcf/haplotypecaller_full.g.vcf.gz
+./2_var_call/output/{curr_ID}/vcf/haplotypecaller_filtered_norm.vcf.gz
+
+
+.
+├── combine_gvcf.arg
+├── haplotypecaller_filtered_norm.vcf.gz
+├── haplotypecaller_filtered_norm.vcf.gz.tbi
+├── haplotypecaller_full.g.vcf.gz
+├── haplotypecaller_full.g.vcf.gz.tbi
+├── haplotypecaller_full.vcf.gz
+└── haplotypecaller_full.vcf.gz.tbi
+```
 
 Note that the temp files such as intermediate gVCFs, headers, and unfiltered SNP/INDEL VCFs are cleaned up after processing. This ensures efficient disk usage.
 
