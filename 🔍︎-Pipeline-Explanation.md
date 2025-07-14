@@ -171,8 +171,8 @@ This script collects alignment statistics from the processed BAM files using **s
 
 **Output**
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!Put smth here
+* See the content within the `./1_qual_control/processed_data/{curr_ID}/reports` folder below:
 ```
-./1_qual_control/processed_data/{curr_ID}/reports/finalbamstats.txt
 .
 └── finalbamstats.txt
 ```
@@ -202,8 +202,7 @@ This script generates signal tracks in **BigWig** format from the aligned BAM fi
   ```
 
 **Output:**
-* BigWig signal tracks in:
-
+* See the output within the `/1_qual_control/processed_data/testRun/tracks` folder below:
 ```
 tracks
 └── HG00119.bigWig
@@ -222,23 +221,11 @@ This script performs **Base Quality Score Recalibration (BQSR)** on the aligned 
 * batch_run_I.sh
 
 **Input:**
-* Coordinate-sorted BAM files from Part F:
-  ```
-  ./1_qual_control/processed_data/{curr_ID}/bam/*.bam
-  ```
-* Capture kit BED file:
-  ```
-  ./resources/panel/Agilent_SureSelect_All_Exon_V2.bed
-  ```
-* Reference genome FASTA:
-  ```
-  ./resources/ref_genomes/{curr_ID}/*.fa
-  ```
-* Known variant databases:
-  ```
-  ./resources/dbSNP/dbSNP151.vcf
-  ./resources/gnomAD/gnomad.exomes.r2.1.1.sites.vcf.bgz
-  ```
+* Coordinate-sorted BAM files from Part F: `./1_qual_control/processed_data/{curr_ID}/bam/*.bam`
+
+* Capture kit BED file: `./resources/panel/Agilent_SureSelect_All_Exon_V2.bed`
+* Reference genome FASTA: `./resources/ref_genomes/{curr_ID}/*.fa`
+* Known variant databases: `./resources/dbSNP/dbSNP151.vcf` and `./resources/gnomAD/gnomad.exomes.r2.1.1.sites.vcf.bgz`
 
 **Output:**
 
