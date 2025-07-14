@@ -11,15 +11,19 @@ _[Image showing the main menu page and all the options]_
    
 **2. Next, once the user clicks the 'Modify Script Variables' button, it will bring them to this 'Variable Configuration Menu'. This is where they choose a script to customize, i.e. changing the variables within the config file.**
 
-<img width="929" alt="image" src="https://github.com/user-attachments/assets/3ff43239-cad7-4b09-a8fd-2ddcf33ea1a0" />
+<img width="840" height="421" alt="image" src="https://github.com/user-attachments/assets/d1494316-be70-41bd-9f18-d8a12ffd9360" />
 
 _[Image showing the menu with all the variable configuration page choices]_
 
 **3. Once the user clicks on a script, for example "General Variables", they will be taken to a page where they can enter values for each changeable variable. In order to change a variable, the user should type something into the input box, then hit enter. If the user needs help, there is a [Help] button for each option. They can hit the [Back] button below to return to the previous page, or hit `q` to quit the CUI completely.**
 
-<img width="930" alt="image" src="https://github.com/user-attachments/assets/41802729-f525-416a-a9d0-8f2704908cd8" />
+<img width="840" height="422" alt="image" src="https://github.com/user-attachments/assets/1231927d-a398-4ca5-bd73-c2247e614604" />
 
 _[Image showing what happens after typing in "testing123" into a input box then hitting enter. As well as clicking on a help button]_
+
+<img width="839" height="423" alt="image" src="https://github.com/user-attachments/assets/ae853af6-f00b-4fc0-af60-976e227d1367" />
+
+_[Image showing another page that has dropdown options, opened by clicking the < ▼ > button]_
 
 **4. If the user selects "View Current Config Choices" instead, they will be able to view the entire config.sh file with all the modifiable variables, chosen by the workflow creator via the Excel spreadsheet.**
 
