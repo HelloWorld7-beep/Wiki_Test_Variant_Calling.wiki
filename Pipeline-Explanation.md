@@ -313,7 +313,7 @@ This script performs **variant calling using GATK HaplotypeCaller** and applies 
   ./2_var_call/output/{curr_ID}/vcf/haplotypecaller_filtered_norm.vcf.gz
   ```
 
-Temporary files such as intermediate gVCFs, headers, and unfiltered SNP/INDEL VCFs are cleaned up after processing. This ensures efficient disk usage and produces a consolidated, high-confidence variant set suitable for downstream annotation or analysis.
+Note that the temp files such as intermediate gVCFs, headers, and unfiltered SNP/INDEL VCFs are cleaned up after processing. This ensures efficient disk usage.
 
 
 # Resources
