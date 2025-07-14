@@ -9,6 +9,8 @@ In the example input/output files, I am using the HG00119 file to run through th
 
 This is the script that performs a quality control (QC) check on the raw WES data files using **FastQC** and compiles the results with **MultiQC**.
 
+**Modules, Tools, Packages**
+
 **Scripts:**
 * A_multiqc_fastqc.sh
 * batch_run_A.sh
@@ -324,6 +326,4 @@ This is the version of the human reference genome used.
 "For WES analysis, it is recommended to use the hs37d5 human genome version. It is an extension of the hg19 (GRCh37) human reference genome which contains additional sequences that have been shown to reduce the number of false positive alignments as a result of potential contaminations in WES (Li, 2014)."
 
 Li, H. (2014). Toward better understanding of artifacts in variant calling from high-coverage samples. Bioinformatics 30, 2843–2851. https://doi. org/10.1093/bioinformatics/btu356.
-
-## - 
 
