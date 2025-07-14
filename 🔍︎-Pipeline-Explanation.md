@@ -169,9 +169,12 @@ This script collects alignment statistics from the processed BAM files using **s
 **Input:**
 * Sorted, duplicate-marked BAM files from Part F:
 
-
+**Output**
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!Put smth here
 ```
 ./1_qual_control/processed_data/{curr_ID}/reports/finalbamstats.txt
+.
+└── finalbamstats.txt
 ```
 
 ## - Part H -
