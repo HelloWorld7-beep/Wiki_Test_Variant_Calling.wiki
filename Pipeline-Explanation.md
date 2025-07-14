@@ -158,19 +158,162 @@ This script...
 
 **Summary:**
 
-This script...
+This script collects alignment statistics from the processed BAM files using **samtools** and **bedtools**. The statistics help evaluate the quality of the alignment and how well the sequencing data covers the exome capture targets. This is an important step before actually variant calling.
 
 **Scripts:**
-* G_collect_align_stats.sh
+* G_collect_align_stats.sh  
 * batch_run_G.sh
 
 **Input:**
+* Sorted, duplicate-marked BAM files from Part F:
+
+
+```
+./1_qual_control/processed_data/{curr_ID}/reports/finalbamstats.txt
+```
+
+## - Part H -
+
+**Summary:**
+
+This script generates signal tracks in **BigWig** format from the aligned BAM files. These tracks are used for visual inspection of sequencing depth and coverage in genome browsers such as IGV or UCSC. It first generates `.bedGraph` files using **bedtools genomecov**, then converts those into `.bigWig` format using UCSC's **bedGraphToBigWig** utility.
+
+**Scripts:**
+* H_bedtools_signal_vis.sh 
+* batch_run_H.sh
+
+**Input:**
+* Coordinate-sorted BAM files from Part F:
+  ```
+  ./1_qual_control/processed_data/{curr_ID}/bam/*.bam
+  ```
+* Genome size file:
+  ```
+  ./resources/bedtools_genome/{h_bedtools_genome}
+  ```
+* Reference genome FASTA (detected automatically from):
+  ```
+  ./resources/ref_genomes/{curr_ID}/*.fa
+  ```
+
+**Output:**
+* BigWig signal tracks in:
+
+```
+tracks
+└── HG00119.bigWig
+```
+
+Note that the temporary `.bedGraph` files generated during the process are removed after conversion.
+
+## - Part I -
+
+**Summary:**
+
+This script performs **Base Quality Score Recalibration (BQSR)** on the aligned BAM files using **GATK**. BQSR corrects systematic errors made by the sequencer when estimating the quality score of each base call. It splits the exome intervals for parallel processing, calculates recalibration tables using known variant sites (dbSNP and gnomAD), gathers them, and applies the recalibration to the BAM files.
+
+**Scripts:**
+* I_BQSR_Reporting.sh
+* batch_run_I.sh
+
+**Input:**
+* Coordinate-sorted BAM files from Part F:
+  ```
+  ./1_qual_control/processed_data/{curr_ID}/bam/*.bam
+  ```
+* Capture kit BED file:
+  ```
+  ./resources/panel/Agilent_SureSelect_All_Exon_V2.bed
+  ```
+* Reference genome FASTA:
+  ```
+  ./resources/ref_genomes/{curr_ID}/*.fa
+  ```
+* Known variant databases:
+  ```
+  ./resources/dbSNP/dbSNP151.vcf
+  ./resources/gnomAD/gnomad.exomes.r2.1.1.sites.vcf.bgz
+  ```
 
 **Output:**
 
+* Recalibrated BAM files, BQSR logs and intermediate reports:
+```
+./1_qual_control/processed_data/{curr_ID}/bam/{sample}_bqsr.bam
+./1_qual_control/processed_data/{curr_ID}/bam/{sample}/bqsr_parts/*.tab
+./1_qual_control/processed_data/{curr_ID}/bam/{sample}/bqsr.tab
+.
+├── bqsr_parts
+│   ├── 0000.tab.gz
+│   ├── 0001.tab.gz
+│   ├── 0002.tab.gz
+│   ├── 0003.tab.gz
+│   ├── 0004.tab.gz
+│   ├── 0005.tab.gz
+│   ├── 0006.tab.gz
+│   ├── 0007.tab.gz
+│   ├── 0008.tab.gz
+│   ├── 0009.tab.gz
+│   ├── 0010.tab.gz
+│   ├── 0011.tab.gz
+│   ├── 0012.tab.gz
+│   ├── 0013.tab.gz
+│   ├── 0014.tab.gz
+│   └── 0015.tab.gz
+├── bqsr.tab
+└── HG00119_bqsr.bam
+
+./2_var_call/reports/{curr_ID}/bsqr_current.log
+
+.
+└── bsqr_current.log
 ```
 
-```
+## - Part J -
+
+**Summary:**
+
+This script performs **variant calling using GATK HaplotypeCaller** and applies GATK’s best practice **hard filtering** to produce a high-quality VCF file of variants per sample and across the population. It processes each BAM file by generating gVCFs over predefined intervals, merges and sorts them, performs genotyping, and then applies quality filters separately for SNPs and INDELs. The final output is a filtered and normalized multi-sample VCF file.
+
+**Scripts:**
+* J_Variant_Filtering.sh 
+* batch_run_J.sh
+
+**Input:**
+* Recalibrated BAM files from Part I:
+  ```
+  ./1_qual_control/processed_data/{curr_ID}/bam/{sample}_bqsr.bam
+  ```
+* Interval list (generated in Part I):
+  ```
+  ./resources/panel/interval_scatter/*
+  ```
+* Reference genome FASTA:
+  ```
+  ./resources/ref_genomes/{curr_ID}/*.fa
+  ```
+
+**Output:**
+* Raw gVCFs per interval per sample:
+  ```
+  ./1_qual_control/processed_data/{curr_ID}/bam/{sample}/gvcf_parts/*.g.vcf
+  ```
+* Merged and sorted gVCFs per sample:
+  ```
+  ./1_qual_control/processed_data/{curr_ID}/bam/{sample}.g.vcf.gz
+  ```
+* Population-level VCFs:
+  ```
+  ./2_var_call/output/{curr_ID}/vcf/haplotypecaller_full.g.vcf.gz
+  ./2_var_call/output/{curr_ID}/vcf/haplotypecaller_full.vcf.gz
+  ```
+
+* Filtered and normalized final output:
+  ```
+  ./2_var_call/output/{curr_ID}/vcf/haplotypecaller_filtered_norm.vcf.gz
+  ```
+
+Temporary files such as intermediate gVCFs, headers, and unfiltered SNP/INDEL VCFs are cleaned up after processing. This ensures efficient disk usage and produces a consolidated, high-confidence variant set suitable for downstream annotation or analysis.
 
 
 # Resources
