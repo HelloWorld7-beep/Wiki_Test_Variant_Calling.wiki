@@ -9,7 +9,9 @@ In the example input/output files, I am using the HG00119 file to run through th
 
 This is the script that performs a quality control (QC) check on the raw WES data files using **FastQC** and compiles the results with **MultiQC**.
 
-**Modules, Tools, Packages**
+**Tools**
+* FastQC
+* MultiQC
 
 **Scripts:**
 * A_multiqc_fastqc.sh
@@ -52,6 +54,10 @@ This is the script that performs a quality control (QC) check on the raw WES dat
 
 This is the script that trims adapters and low-quality bases from the raw `.fastq.gz` files using **TrimGalore**, and performs post-trimming quality checks.
 
+**Tools**
+* TrimGalore
+* FastQC
+
 **Scripts:**
 * B_trimgalore_trim.sh
 * batch_run_B.sh
@@ -80,6 +86,9 @@ This is the script that trims adapters and low-quality bases from the raw `.fast
 
 This is the script that creates a `.dict` sequence dictionary from the human reference genome (`.fa`), required for downstream GATK tools.
 
+**Tools**
+* Picard
+
 **Scripts:**
 * C_bwa_samtools_index.sh
 * batch_run_C.sh
@@ -100,6 +109,10 @@ This is the script that creates a `.dict` sequence dictionary from the human ref
 
 This script aligns the trimmed reads to the reference genome using **BWA**, sorts them using **samtools**, and outputs unsorted BAM files.
 
+**Tools**
+* BWA-MEM
+* Samtools
+
 **Scripts:**
 * D_bwa_samtools_align.sh
 * batch_run_D.sh
@@ -118,7 +131,10 @@ This script aligns the trimmed reads to the reference genome using **BWA**, sort
 
 **Summary:**
 
-This script...
+Fixes read mate-pair information and name-sorts BAM files using Samtools to prepare for coordinate sorting.
+
+**Tools**
+* Samtools (for `fixmate` and name sorting)
 
 **Scripts:**
 * E_samtools_name_sort.sh
@@ -139,7 +155,10 @@ This script...
 
 **Summary:**
 
-This script...
+Sorts BAM files by coordinate using Samtools. Produces the final input for downstream QC and variant calling.
+
+**Tools**
+* Samtools
 
 **Scripts:**
 * F_samtools_bam_coord_sort.sh
@@ -162,6 +181,10 @@ This script...
 
 This script collects alignment statistics from the processed BAM files using **samtools** and **bedtools**. The statistics help evaluate the quality of the alignment and how well the sequencing data covers the exome capture targets. This is an important step before actually variant calling.
 
+**Tools**
+* Samtools
+* Bedtools
+
 **Scripts:**
 * G_collect_align_stats.sh  
 * batch_run_G.sh
@@ -170,7 +193,6 @@ This script collects alignment statistics from the processed BAM files using **s
 * Sorted, duplicate-marked BAM files from Part F:
 
 **Output**
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!Put smth here
 * See the content within the `./1_qual_control/processed_data/{curr_ID}/reports` folder below:
 ```
 .
@@ -182,6 +204,10 @@ This script collects alignment statistics from the processed BAM files using **s
 **Summary:**
 
 This script generates signal tracks in **BigWig** format from the aligned BAM files. These tracks are used for visual inspection of sequencing depth and coverage in genome browsers such as IGV or UCSC. It first generates `.bedGraph` files using **bedtools genomecov**, then converts those into `.bigWig` format using UCSC's **bedGraphToBigWig** utility.
+
+**Tools**
+* Bedtools
+* UCSC `bedGraphToBigWig`
 
 **Scripts:**
 * H_bedtools_signal_vis.sh 
@@ -215,6 +241,12 @@ Note that the temporary `.bedGraph` files generated during the process are remov
 **Summary:**
 
 This script performs **Base Quality Score Recalibration (BQSR)** on the aligned BAM files using **GATK**. BQSR corrects systematic errors made by the sequencer when estimating the quality score of each base call. It splits the exome intervals for parallel processing, calculates recalibration tables using known variant sites (dbSNP and gnomAD), gathers them, and applies the recalibration to the BAM files.
+
+**Tools**
+* GATK (BaseRecalibrator, ApplyBQSR)
+* Samtools
+* bgzip + tabix (for indexing)
+* dbSNP, gnomAD (as known variant resources)
 
 **Scripts:**
 * I_BQSR_Reporting.sh
@@ -266,6 +298,10 @@ This script performs **Base Quality Score Recalibration (BQSR)** on the aligned 
 **Summary:**
 
 This script performs **variant calling using GATK HaplotypeCaller** and applies GATK’s best practice **hard filtering** to produce a high-quality VCF file of variants per sample and across the population. It processes each BAM file by generating gVCFs over predefined intervals, merges and sorts them, performs genotyping, and then applies quality filters separately for SNPs and INDELs. The final output is a filtered and normalized multi-sample VCF file.
+
+**Tools**
+* GATK (HaplotypeCaller, GenotypeGVCFs, VariantFiltration)
+* bcftools (optional for VCF manipulations)
 
 **Scripts:**
 * J_Variant_Filtering.sh 
